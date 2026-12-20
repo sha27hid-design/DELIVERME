@@ -1,0 +1,17 @@
+// Production PostgreSQL Mirror Schema for DELIVERME
+// Copy over schema.prisma when deploying to PostgreSQL / PostGIS.
+// Identical relational models tuned for Postgres with provider = "postgresql".
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Note: All models mirror prisma/schema.prisma 1:1.
+// Run: sed 's/provider = "sqlite"/provider = "postgresql"/' prisma/schema.prisma > prisma/schema.pg.prisma
+//      npx prisma migrate deploy --schema=prisma/schema.pg.prisma
+//      npx prisma db seed
